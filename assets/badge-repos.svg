@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 221 52" width="221" height="52" role="img" aria-label="REPOSITORIES"><title>REPOSITORIES</title><defs>
+<linearGradient id="h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="221" y2="0" spreadMethod="reflect">
+  <stop offset="0" stop-color="#22d3ee"/><stop offset=".35" stop-color="#3b82f6"/><stop offset=".65" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff7a1a"/>
+  <animate attributeName="x1" values="0;221" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="x2" values="221;442" dur="6s" repeatCount="indefinite"/>
+</linearGradient></defs>
+<rect width="221" height="52" fill="#080B10"/>
+<rect x="3" y="3" width="215" height="46" rx="23" fill="#0b1019"/>
+<rect x="3" y="3" width="215" height="46" rx="23" fill="none" stroke="url(#h)" stroke-width="1.5"/>
+<g transform="translate(34 26)" fill="none" stroke="#22d3ee"><path d="M-8 -9h13a3 3 0 0 1 3 3v13h-13a3 3 0 0 0 -3 3z M-8 9a3 3 0 0 1 3 -3h13" fill="none" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="58" y="31" font-family="'Segoe UI','SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="600" font-size="14" letter-spacing="2" fill="#e6edf7" textLength="134.39999999999998" lengthAdjust="spacing">REPOSITORIES</text></svg>
