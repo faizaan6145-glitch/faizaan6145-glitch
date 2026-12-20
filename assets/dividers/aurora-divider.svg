@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 28" width="1000" height="28" role="img" aria-label=""><title></title><defs><linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="#9676FF" stop-opacity="0"/><stop offset=".22" stop-color="#538FFF"/><stop offset=".5" stop-color="#56E5DC"/><stop offset=".78" stop-color="#9676FF"/><stop offset="1" stop-color="#9676FF" stop-opacity="0"/></linearGradient><filter id="b" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="1800"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<rect x="100" y="13.3" width="800" height="1.4" fill="url(#d)" opacity=".7"/>
+<rect x="100" y="12" width="800" height="4" fill="url(#d)" opacity=".18" filter="url(#b)"/>
+<circle cy="14" r="2.4" fill="#fff" filter="url(#b)"><animate attributeName="cx" values="100;900;100" dur="12s" repeatCount="indefinite"/></circle>
+<g transform="translate(500 14)"><circle r="5.5" fill="#07090D" stroke="#56E5DC" stroke-width="1.2"/><circle r="1.8" fill="#F4F6FA"/></g></svg>
