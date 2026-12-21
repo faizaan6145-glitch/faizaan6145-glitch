@@ -40,6 +40,9 @@ jobs:
       - name: Put the snake on a dark panel
         run: node scripts/style-snake.mjs
 
+      - name: Spill coffee on the snake
+        run: node scripts/stain-snake.mjs
+
       - name: Publish to the output branch
         uses: peaceiris/actions-gh-pages@v4
         with:

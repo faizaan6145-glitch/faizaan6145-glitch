@@ -58,7 +58,9 @@ const heading = (name, kicker, title) => {
 <circle cx="${cx + gap - 4}" cy="63" r="9" fill="${N.blue}" opacity=".7" filter="url(#glow2)"/><circle cx="${cx + gap - 4}" cy="63" r="4" fill="${N.blue2}"/>`);
 };
 heading("h-about", "ABOUT ME", "Who Am I");
+heading("h-traits", "THE METHOD", "How I Work");
 heading("h-stack", "THE TOOLKIT", "What I Work With");
+heading("h-cases", "THE EVIDENCE ROOM", "Case Files");
 heading("h-activity", "LIVE FROM GITHUB", "Telemetry");
 heading("h-contact", "CONTACT", "Find Me");
 

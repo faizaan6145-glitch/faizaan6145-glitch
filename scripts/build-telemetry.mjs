@@ -1,6 +1,7 @@
 // Builds dist/telemetry.svg from real GitHub API data (public only). No dependencies.
 // Runs inside the daily GitHub Action; locally: GITHUB_TOKEN=$(gh auth token) node scripts/build-telemetry.mjs
 import { writeFileSync, mkdirSync } from "node:fs";
+import { chartSpill, cornerStain } from "./coffee-art.mjs";
 
 const login = process.env.GH_LOGIN || process.env.GITHUB_REPOSITORY_OWNER || "faizaan6145-glitch";
 const token = process.env.GITHUB_TOKEN;
@@ -46,7 +47,7 @@ const nf = (n) => n.toLocaleString("en-US");
 const mono = (x, y, t, { size = 10, fill = N.dim, weight = 600, anchor = "start", ls = 2 } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${MONO}" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${fill}">${esc(t)}</text>`;
 
-const W = 860, H = 372, pad = 28, LW = 560;
+const W = 860, H = 402, pad = 28, LW = 560; // H leaves headroom above the bars for the spilled cup
 const stamp = today.replaceAll("-", ".");
 const stats = [["CONTRIBUTIONS", nf(cal.totalContributions), "LAST 12 MONTHS", N.blue2], ["DAY STREAK", nf(current), "RIGHT NOW", N.red], ["BEST STREAK", nf(best), "LONGEST RUN", N.blue2], ["REPOSITORIES", nf(repos.length), "PUBLIC", N.red]];
 const cw = (LW - pad) / 4;
@@ -55,12 +56,19 @@ const statSvg = stats.map(([l, v, c, col], k) => {
   return `${mono(x, 100, l, { size: 9, fill: col, ls: 2.4, weight: 700 })}<text x="${x}" y="146" font-family="${DISPLAY}" font-weight="900" font-size="${v.length > 4 ? 32 : 42}" fill="${N.white}">${v}</text>${mono(x, 168, c, { size: 8.5, fill: N.mute, ls: 2 })}<rect x="${x}" y="176" width="26" height="3" fill="${col}"/>`;
 }).join("");
 
-const top = 232, base = H - 40, bh = base - top, bw = (LW - pad - 8) / 60;
+const top = 262, base = H - 40, bh = base - top, bw = (LW - pad - 8) / 60;
 const bars = last60.map((d, k) => {
   const h = Math.max(d.contributionCount ? 4 : 2, (d.contributionCount / peak) * bh);
   const x = pad + k * bw, lastBar = k === last60.length - 1;
   return `<rect x="${x.toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - 2.6).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${lastBar ? N.white : d.contributionCount ? "url(#bar)" : N.line}"/>`;
 }).join("");
+
+// ── coffee spill: everything below is derived from this data, so the stain changes as the numbers do ──
+const barGeo = last60.map((d, k) => ({ x: pad + k * bw, w: bw - 2.6, h: Math.max(d.contributionCount ? 4 : 2, (d.contributionCount / peak) * bh), count: d.contributionCount }));
+let pk = -1; last60.forEach((d, k) => { if (d.contributionCount > 0 && (pk < 0 || d.contributionCount >= last60[pk].contributionCount)) pk = k; }); // busiest day (latest wins a tie)
+const spill = pk >= 0 ? chartSpill({ bars: barGeo, pk, base, xMin: pad, xMax: LW - 20, seedStr: last60[pk].date + last60[pk].contributionCount }) : "";
+const peakDate = pk >= 0 ? new Date(last60[pk].date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" }).toUpperCase() : "";
+const corner = cornerStain({ cx: W - 46, cy: H - 40, seedStr: today });
 
 const langSvg = langs.map((l, k) => {
   const y = 108 + k * 46, bwid = W - LW - pad * 2;
@@ -84,12 +92,14 @@ ${mono(pad + 20, 47, "LIVE TELEMETRY", { size: 11, fill: N.white, ls: 4, weight:
 <rect x="${LW}" y="80" width="1.5" height="${H - 110}" fill="${N.line}"/>
 ${statSvg}
 <rect x="${pad}" y="198" width="${LW - pad - 20}" height="1.5" fill="${N.line}"/>
-${mono(pad, 220, "ACTIVITY  ·  LAST 60 DAYS", { size: 9, fill: N.blue2, ls: 2.4, weight: 700 })}${mono(LW - 20, 220, `PEAK ${peak}`, { size: 9, fill: N.red2, anchor: "end", ls: 2 })}
+${mono(pad, 220, "ACTIVITY  ·  LAST 60 DAYS", { size: 9, fill: N.blue2, ls: 2.4, weight: 700 })}${mono(LW - 20, 220, `PEAK ${peak}${peakDate ? "  ·  " + peakDate : ""}`, { size: 9, fill: N.red2, anchor: "end", ls: 2 })}
 ${bars}<rect x="${pad}" y="${base + 2}" width="${LW - pad - 20}" height="1.5" fill="${N.line}"/>
+${spill}
 ${mono(LW + pad, 82 + 4, "LANGUAGE SPLIT", { size: 9, fill: N.red2, ls: 2.4, weight: 700 })}
 ${langSvg}
-${mono(LW + pad, H - 22, `${stars} STAR${stars === 1 ? "" : "S"}  ·  ${u.followers.totalCount} FOLLOWERS`, { size: 9.5, fill: N.dim, ls: 2.4 })}`;
+${mono(LW + pad, H - 22, `${stars} STAR${stars === 1 ? "" : "S"}  ·  ${u.followers.totalCount} FOLLOWERS`, { size: 9.5, fill: N.dim, ls: 2.4 })}
+<clipPath id="cardclip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="8"/></clipPath><g clip-path="url(#cardclip)">${corner}</g>`;
 
 mkdirSync("dist", { recursive: true });
-writeFileSync("dist/telemetry.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Telemetry: ${cal.totalContributions} contributions in 12 months, ${current}-day streak, ${best}-day longest streak, ${repos.length} public repositories"><title>Telemetry</title>\n${body}\n</svg>\n`);
-console.log("dist/telemetry.svg", { total: cal.totalContributions, current, best, repos: repos.length, stars, followers: u.followers.totalCount, langs: langs.map((l) => `${l.name} ${l.pct.toFixed(1)}`).join(", ") });
+writeFileSync("dist/telemetry.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Telemetry: ${cal.totalContributions} contributions in 12 months, ${current}-day streak, ${best}-day longest streak, ${repos.length} public repositories. A cup of coffee is spilled over the busiest day."><title>Telemetry</title>\n${body}\n</svg>\n`);
+console.log("dist/telemetry.svg", { peakDay: pk >= 0 ? `${last60[pk].date} (${last60[pk].contributionCount})` : "none", total: cal.totalContributions, current, best, repos: repos.length, stars, followers: u.followers.totalCount, langs: langs.map((l) => `${l.name} ${l.pct.toFixed(1)}`).join(", ") });
