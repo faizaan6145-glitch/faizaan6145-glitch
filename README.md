@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="assets/jane/banner.svg" width="100%" alt="FAIZAAN: I just pay attention">
+<img src="assets/jane/hero.svg" width="100%" alt="The Mentalist collage featuring Patrick Jane">
+
+<img src="assets/jane/title.svg" width="100%" alt="FAIZAAN: observe, analyze, build">
 
 <img src="assets/jane/h-about.svg" width="100%" alt="Who Am I">
 
@@ -17,8 +19,8 @@ Most of what I ship sits in IoT and security, healthcare and agri-tech web apps,
 I like software that is observed before it is judged, where the data is read before anyone blames the code. If it needs a manual, it isn't finished.
 
 </td>
-<td width="300" align="center" valign="middle">
-<img src="assets/jane/jane-chibi.svg" width="300" alt="Patrick Jane hugging a giant teacup">
+<td width="320" align="center" valign="middle">
+<img src="assets/jane/about-photo.svg" width="320" alt="Pop-art portrait of Patrick Jane">
 </td>
 </tr>
 </table>
@@ -50,6 +52,10 @@ I like software that is observed before it is judged, where the data is read bef
 
 <img src="assets/jane/divider.svg" width="100%" alt="">
 
+<br>
+
+<img src="assets/jane/poster.svg" width="100%" alt="The Mentalist poster: people lie, because the truth is harder to face">
+
 <img src="assets/jane/h-contact.svg" width="100%" alt="Find Me">
 
 <img src="assets/jane/contact-note.svg" width="100%" alt="No forms, just say hi">
@@ -58,8 +64,8 @@ I like software that is observed before it is judged, where the data is read bef
 <a href="https://github.com/faizaan6145-glitch?tab=repositories"><img src="assets/jane/btn-repos.svg" height="40" alt="Repositories"></a>
 <a href="https://drive-shield-bay.vercel.app"><img src="assets/jane/btn-voltguard.svg" height="40" alt="VOLTGUARD live demo"></a>
 
-<br>
+<br><br>
 
-<img src="assets/jane/footer.svg" width="100%" alt="Pixel-art Patrick Jane. © Faizaan">
+<img src="assets/jane/footer.svg" width="100%" alt="Patrick Jane beside the Red John smiley. © Faizaan">
 
 </div>
