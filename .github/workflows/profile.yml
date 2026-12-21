@@ -23,8 +23,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build GitHub overview card
-        run: node scripts/build-stats.mjs
+      - name: Build activity chart and numbers
+        run: node scripts/build-activity.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
