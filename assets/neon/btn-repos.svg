@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 56" width="195" height="56" role="img" aria-label="REPOSITORIES"><title>REPOSITORIES</title>
+<defs><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#5fbaff"/></linearGradient><linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#ff2640"/><stop offset="1" stop-color="#ff6b7d"/></linearGradient><filter id="g" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect x="6" y="12" width="183" height="36" rx="22" fill="#f4f7ff" opacity=".18" filter="url(#g)"/>
+<rect x="3" y="6" width="189" height="40" rx="20" fill="#0a0d18" stroke="#f4f7ff" stroke-width="2"/>
+<text x="97.5" y="30.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13" font-weight="800" letter-spacing="3" fill="#f4f7ff">REPOSITORIES</text></svg>

@@ -38,47 +38,57 @@ for (const r of repos) for (const e of r.languages.edges) bytes[e.node.name] = (
 const sum = Object.values(bytes).reduce((a, b) => a + b, 0) || 1;
 const langs = Object.entries(bytes).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, b]) => ({ name, pct: (b / sum) * 100 }));
 
-const K = { paper: "#ebe8de", ink: "#0c0c0c", red: "#e4191d", dim: "#6f6b60", soft: "#cfcabc", white: "#fbfaf6" };
+const N = { bg: "#05060c", panel: "#0a0d18", line: "#1a2036", blue: "#2f7bff", blue2: "#5fbaff", red: "#ff2640", red2: "#ff6b7d", white: "#f4f7ff", dim: "#8a93ad", mute: "#566080" };
 const DISPLAY = "'Arial Black','Helvetica Neue',Impact,Arial,sans-serif";
-const MONO = "'Courier New',Consolas,Menlo,monospace";
+const MONO = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const nf = (n) => n.toLocaleString("en-US");
-const mono = (x, y, t, { size = 10, fill = K.ink, weight = 700, anchor = "start", ls = 1 } = {}) =>
+const mono = (x, y, t, { size = 10, fill = N.dim, weight = 600, anchor = "start", ls = 2 } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${MONO}" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${fill}">${esc(t)}</text>`;
-const disp = (x, y, t, { size = 18, fill = K.ink, anchor = "start", ls = 0 } = {}) =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${DISPLAY}" font-weight="900" font-size="${size}" letter-spacing="${ls}" fill="${fill}">${esc(t)}</text>`;
 
-const W = 860, H = 330, top = 42, LW = 560;
-const stamp = `${today.replaceAll("-", ".")}`;
-const stats = [["01 / LAST 12 MO", nf(cal.totalContributions), "CONTRIBUTIONS", K.ink], ["02 / CURRENT", nf(current), "DAY STREAK", K.red], ["03 / BEST", nf(best), "LONGEST STREAK", K.ink], ["04 / PUBLIC", nf(repos.length), "REPOSITORIES", K.ink]];
-const cw = LW / 4;
-const statSvg = stats.map(([a, v, c, col], k) => `${k ? `<rect x="${k * cw}" y="${top}" width="1.5" height="108" fill="${K.ink}"/>` : ""}${mono(k * cw + 16, top + 26, a, { size: 8.5, fill: K.red, ls: 1.3 })}${disp(k * cw + 16, top + 76, v, { size: v.length > 4 ? 30 : 38, fill: col })}${mono(k * cw + 16, top + 98, c, { size: 8.5, ls: 1.2 })}`).join("");
+const W = 860, H = 372, pad = 28, LW = 560;
+const stamp = today.replaceAll("-", ".");
+const stats = [["CONTRIBUTIONS", nf(cal.totalContributions), "LAST 12 MONTHS", N.blue2], ["DAY STREAK", nf(current), "RIGHT NOW", N.red], ["BEST STREAK", nf(best), "LONGEST RUN", N.blue2], ["REPOSITORIES", nf(repos.length), "PUBLIC", N.red]];
+const cw = (LW - pad) / 4;
+const statSvg = stats.map(([l, v, c, col], k) => {
+  const x = pad + k * cw;
+  return `${mono(x, 100, l, { size: 9, fill: col, ls: 2.4, weight: 700 })}<text x="${x}" y="146" font-family="${DISPLAY}" font-weight="900" font-size="${v.length > 4 ? 32 : 42}" fill="${N.white}">${v}</text>${mono(x, 168, c, { size: 8.5, fill: N.mute, ls: 2 })}<rect x="${x}" y="176" width="26" height="3" fill="${col}"/>`;
+}).join("");
 
-const aTop = top + 108, base = H - 24, bh = base - (aTop + 44), bw = (LW - 40) / 60;
+const top = 232, base = H - 40, bh = base - top, bw = (LW - pad - 8) / 60;
 const bars = last60.map((d, k) => {
-  const h = Math.max(d.contributionCount ? 3 : 1.5, (d.contributionCount / peak) * bh);
-  const last = k === last60.length - 1;
-  return `<rect x="${(20 + k * bw).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - 2.4).toFixed(1)}" height="${h.toFixed(1)}" fill="${last ? K.red : d.contributionCount ? K.ink : K.soft}"/>`;
+  const h = Math.max(d.contributionCount ? 4 : 2, (d.contributionCount / peak) * bh);
+  const x = pad + k * bw, lastBar = k === last60.length - 1;
+  return `<rect x="${x.toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - 2.6).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${lastBar ? N.white : d.contributionCount ? "url(#bar)" : N.line}"/>`;
 }).join("");
 
 const langSvg = langs.map((l, k) => {
-  const y = top + 58 + k * 40;
-  return `${mono(LW + 24, y, l.name.toUpperCase(), { size: 10, ls: 1 })}${mono(W - 20, y, `${l.pct.toFixed(1)}%`, { size: 10, anchor: "end", ls: 1 })}
-<rect x="${LW + 24}" y="${y + 8}" width="${W - LW - 44}" height="7" fill="${K.soft}"/><rect x="${LW + 24}" y="${y + 8}" width="${Math.max(3, ((W - LW - 44) * l.pct) / 100).toFixed(1)}" height="7" fill="${k ? K.ink : K.red}"/>`;
+  const y = 108 + k * 46, bwid = W - LW - pad * 2;
+  return `${mono(LW + pad, y, l.name.toUpperCase(), { size: 10.5, fill: N.white, ls: 1.5, weight: 700 })}${mono(W - pad, y, `${l.pct.toFixed(1)}%`, { size: 10.5, fill: k % 2 ? N.blue2 : N.red2, anchor: "end", ls: 1 })}
+<rect x="${LW + pad}" y="${y + 10}" width="${bwid}" height="8" rx="4" fill="${N.line}"/><rect x="${LW + pad}" y="${y + 10}" width="${Math.max(6, (bwid * l.pct) / 100).toFixed(1)}" height="8" rx="4" fill="url(#${k % 2 ? "lb" : "lr"})"/>`;
 }).join("");
 
-const body = `<defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .22 0"/></filter></defs>
-<rect width="${W}" height="${H}" fill="${K.paper}"/><rect width="${W}" height="${H}" filter="url(#grain)" opacity=".55"/>
-<rect x="0" y="0" width="64" height="40" fill="${K.red}"/>${disp(32, 27, "03", { size: 17, fill: K.white, anchor: "middle" })}${disp(80, 27, "TELEMETRY", { size: 17, ls: 1 })}
-${mono(W - 16, 25, `LIVE /// SYNCED ${stamp} UTC`, { size: 8.5, fill: K.dim, anchor: "end", ls: 1.2 })}<rect x="0" y="40" width="${W}" height="2" fill="${K.ink}"/>
-<rect x="${LW}" y="42" width="2" height="${H - 44}" fill="${K.ink}"/>
-${statSvg}<rect x="0" y="${aTop}" width="${LW}" height="2" fill="${K.ink}"/>
-${mono(20, aTop + 26, "05 / ACTIVITY", { size: 8.5, fill: K.red, ls: 1.3 })}${mono(LW - 20, aTop + 26, `LAST 60 DAYS /// PEAK ${peak}`, { size: 8.5, fill: K.dim, anchor: "end", ls: 1.2 })}
-${bars}<rect x="14" y="${base}" width="${LW - 28}" height="1.5" fill="${K.ink}"/>
-${mono(LW + 24, top + 26, "06 / LANGUAGE SPLIT", { size: 8.5, fill: K.red, ls: 1.3 })}
+const body = `<defs>
+<linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${N.red}"/><stop offset=".5" stop-color="${N.blue}"/><stop offset="1" stop-color="${N.blue2}"/><animate attributeName="x1" values="0;${W}" dur="9s" repeatCount="indefinite"/><animate attributeName="x2" values="${W};${W * 2}" dur="9s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${N.blue}"/><stop offset="1" stop-color="${N.red}"/></linearGradient>
+<linearGradient id="lb" x1="0" x2="1"><stop offset="0" stop-color="${N.blue}"/><stop offset="1" stop-color="${N.blue2}"/></linearGradient>
+<linearGradient id="lr" x1="0" x2="1"><stop offset="0" stop-color="${N.red}"/><stop offset="1" stop-color="${N.red2}"/></linearGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="8" fill="${N.panel}"/>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="8" fill="none" stroke="url(#rb)" stroke-width="8" opacity=".3" filter="url(#glow)"/>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="8" fill="none" stroke="url(#rb)" stroke-width="2.5"/>
+<circle cx="${pad + 5}" cy="43" r="9" fill="${N.red}" opacity=".6" filter="url(#glow2)"/><circle cx="${pad + 5}" cy="43" r="4.5" fill="${N.red}"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
+${mono(pad + 20, 47, "LIVE TELEMETRY", { size: 11, fill: N.white, ls: 4, weight: 700 })}${mono(W - pad, 47, `SYNCED ${stamp} UTC`, { size: 9, fill: N.mute, anchor: "end", ls: 2 })}
+<rect x="${pad}" y="64" width="${W - pad * 2}" height="1.5" fill="${N.line}"/>
+<rect x="${LW}" y="80" width="1.5" height="${H - 110}" fill="${N.line}"/>
+${statSvg}
+<rect x="${pad}" y="198" width="${LW - pad - 20}" height="1.5" fill="${N.line}"/>
+${mono(pad, 220, "ACTIVITY  ·  LAST 60 DAYS", { size: 9, fill: N.blue2, ls: 2.4, weight: 700 })}${mono(LW - 20, 220, `PEAK ${peak}`, { size: 9, fill: N.red2, anchor: "end", ls: 2 })}
+${bars}<rect x="${pad}" y="${base + 2}" width="${LW - pad - 20}" height="1.5" fill="${N.line}"/>
+${mono(LW + pad, 82 + 4, "LANGUAGE SPLIT", { size: 9, fill: N.red2, ls: 2.4, weight: 700 })}
 ${langSvg}
-<rect x="${LW}" y="${H - 44}" width="${W - LW}" height="2" fill="${K.ink}"/>${mono(LW + 24, H - 18, `${stars} STAR${stars === 1 ? "" : "S"} /// ${u.followers.totalCount} FOLLOWERS`, { size: 9, fill: K.dim, ls: 1.4 })}
-<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="${K.ink}" stroke-width="2"/>`;
+${mono(LW + pad, H - 22, `${stars} STAR${stars === 1 ? "" : "S"}  ·  ${u.followers.totalCount} FOLLOWERS`, { size: 9.5, fill: N.dim, ls: 2.4 })}`;
 
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/telemetry.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Telemetry: ${cal.totalContributions} contributions in 12 months, ${current}-day streak, ${best}-day longest streak, ${repos.length} public repositories"><title>Telemetry</title>\n${body}\n</svg>\n`);
