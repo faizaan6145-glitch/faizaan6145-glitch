@@ -23,25 +23,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build telemetry card
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The two live graphics are built independently. If one build fails the other is still published, the failed one keeps its
+      # last good file on the output branch (keep_files below), and the last step turns the run red so the failure is not silent.
+      - name: Build telemetry ledger
+        id: telemetry
+        continue-on-error: true
         run: node scripts/build-telemetry.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate contribution snake
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-raw.svg?color_snake=#ff2640&color_dots=#121a33,#17409e,#2f7bff,#5fbaff,#d4ecff&color_empty=#121a33
+      - name: Build contribution sheet
+        id: sheet
+        continue-on-error: true
+        run: node scripts/build-spill.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Put the snake on a dark panel
-        run: node scripts/style-snake.mjs
-
-      - name: Spill coffee on the snake
-        run: node scripts/stain-snake.mjs
 
       - name: Publish to the output branch
         uses: peaceiris/actions-gh-pages@v4
@@ -49,4 +50,11 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: output
+          keep_files: true
           commit_message: "Update profile graphics [skip ci]"
+
+      - name: Fail the run if a build failed
+        if: steps.telemetry.outcome == 'failure' || steps.sheet.outcome == 'failure'
+        run: |
+          echo "A build step failed. The other graphic was published and the failed one kept its previous file."
+          exit 1
