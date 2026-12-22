@@ -71,7 +71,7 @@ Sizes are the design canvas in px. `live` assets are rebuilt by the workflow eve
 | `assets/case/case-voltguard.svg` / `case-voltguard-m.svg` | 860 x 535 / 336 x 675 | 91 / 90 | static | `scripts/case/cases.mjs` |
 | `assets/case/case-*.svg` (6 more) | 410 x 408 to 436, drawn at the size they are shown | 41 to 64 | static | `scripts/case/cases.mjs` |
 | `telemetry.svg` / `telemetry-m.svg` | 860 x 526 / 430 x 886 | 87 / 85 | **live**, rebuilt daily | `scripts/build-telemetry.mjs` |
-| `contributions.svg` | 860 x 300 | 78 | **live**, animated, rebuilt daily | `scripts/build-spill.mjs` |
+| `contributions.svg` / `contributions-m.svg` | 860 x 300 / 430 x 420 (the year folded into two bands) | 78 / 84 | **live**, animated, rebuilt daily | `scripts/build-spill.mjs` |
 | `assets/case/poster.svg` | 860 x 540 | 108 | static | `scripts/case/poster.mjs` |
 | `assets/case/contact.svg` | 860 x 310 | 60 | static | `scripts/case/contact.mjs` |
 | `assets/case/footer.svg` | 860 x 124 | 39 | static | `scripts/case/footer.mjs` |
