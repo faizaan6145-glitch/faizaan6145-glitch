@@ -48,24 +48,6 @@
 
 <a href="https://github.com/faizaan6145-glitch/kisansetu"><img src="assets/case/case-kisansetu.svg" width="410" alt="02 KisanSetu: farmer procurement and queue management platform. SIH 2026 prototype. Next.js, TypeScript, Zustand, Recharts. View repository."></a>
 <a href="https://github.com/faizaan6145-glitch/Fai_portfolio1"><img src="assets/case/case-portfolio.svg" width="410" alt="03 3D Portfolio World: scrolling flies a camera through connected 3D zones. Everything 3D is procedural, with no model or texture files. React, Three.js, R3F, Vite. Repository."></a>
-<a href="https://github.com/faizaan6145-glitch/devi_hospital"><img src="assets/case/case-divi-clinics.svg" width="410" alt="04 DIVI Speciality Clinics, devihospital.vercel.app: clinic website prototype, deployed on Vercel. HTML, CSS, JavaScript. Source code."></a>
-<a href="https://github.com/faizaan6145-glitch/divi"><img src="assets/case/case-divi-app.svg" width="410" alt="05 DIVI Clinic App: Next.js clinic application written in TypeScript. Next.js, TypeScript, Tailwind CSS. View repository."></a>
-<a href="https://github.com/faizaan6145-glitch/langchain"><img src="assets/case/case-langchain.svg" width="410" alt="06 LangChain Agent API: tool-calling agent served over FastAPI and LangServe, running Google's Gemma model through the Gemini API. Python, LangChain, FastAPI. Open on GitHub."></a>
-<a href="https://github.com/faizaan6145-glitch/airtel-care-retention-desk"><img src="assets/case/case-airtel.svg" width="410" alt="07 Airtel Care Desk: offline care and retention pipeline on synthetic telecom data: SQL, stats, a churn model, a care console. Python, SQLite, Streamlit. View repository."></a>
-
-<details>
-<summary>The rest of the evidence</summary>
-
-**Live**<br>
-[DIVI Speciality Clinics](https://devihospital.vercel.app)
-
-**More repos**<br>
-[vibe&#8209;portfolio&#8209;site](https://github.com/faizaan6145-glitch/vibe-portfolio-site) · [timestamppp](https://github.com/faizaan6145-glitch/timestamppp) · [this&nbsp;profile's&nbsp;repo](https://github.com/faizaan6145-glitch/faizaan6145-glitch)
-
-**Forks and contributions**<br>
-[cube&#8209;04&#8209;returns&#8209;manager](https://github.com/faizaan6145-glitch/cube-04-returns-manager) · [CampusPrint](https://github.com/faizaan6145-glitch/CampusPrint) · [chatbot1](https://github.com/faizaan6145-glitch/chatbot1)
-
-</details>
 
 <br>
 
